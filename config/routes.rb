@@ -18,7 +18,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   resources :teams do
-  resources :players, only: [ :new, :create, :destroy ]
+  resources :players, only: [ :new, :create, :destroy, :edit, :update ]
   end
 
   root "teams#index"

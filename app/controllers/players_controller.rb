@@ -19,6 +19,20 @@ class PlayersController < ApplicationController
     redirect_to @team, notice: "Jugador eliminado"
   end
 
+  def edit
+    @player = @team.players.find(params[:id])
+  end
+
+  def update
+    @player = @team.players.find(params[:id])
+
+    if @player.update(player_params)
+      redirect_to @team, notice: "#{player.name} actualizado"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
   def set_team
     @team = Team.find(params[:team_id])

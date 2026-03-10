@@ -1,0 +1,8 @@
+<div class="contenido">
+    <h2>Editar: <%= @player.name %></h2>
+    <%# @team esta disponible porque el controlador lo cargó en set_team %>
+
+    <%= render "form", player: @player %>
+
+    <%= link_to "Cancelar", team_path(@team)%>
+</div>

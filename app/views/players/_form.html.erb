@@ -1,0 +1,29 @@
+<%= form_with model: [@team, player] do |f| %>
+
+    <% if @player.errors.any? %>
+        <div class="errores">
+            <% @player.errors.full_messages.each do |msg| %>        
+                <p><%= msg %></p>
+            <% end %> 
+        </div>
+    <% end %>
+
+    <div class="campo">
+        <%= f.label :name, "Nombre" %>
+        <%= f.text_field :name, placeholder: "Ej. Chicharito"%>
+    </div> 
+
+    <div class="campo">
+        <%= f.label :number, "Número de camiseta" %>
+        <%= f.number_field :number, min: 1, max: 99, placeholder: "Ej. 14" %>
+    </div>
+
+    <div class="campo">
+        <%= f.label :position, "Posición"%>
+        <%= f.select :position,
+            ["Portero", "Defensa Central", "Lateral Derecho", "Lateral Izquierdo", "Mediocampista Defensivo", "Mediocampista", "Extremo Derecho", "Extremo Izquierdo", "Mediapunta", "Delantero"]
+        %>
+    </div> 
+
+    <%= f.submit player.new_record? ? "Agregar al Equipo" : "Guardar cambios" %>
+<% end %>

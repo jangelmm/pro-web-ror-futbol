@@ -41,6 +41,11 @@
                             <td class="nombre"><%= player.name %></td>
                             <td><%= player.position %></td>
                             <td>
+                                <%=
+                                    link_to "Editar",
+                                    edit_team_player_path(@team, player),
+                                    class: "btn btn-editar btn-xs"
+                                %>
                                 <%= link_to "Eliminar",
                                     team_player_path(@team, player),
                                     data: { turbo_method: :delete,
